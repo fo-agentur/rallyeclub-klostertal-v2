@@ -1,0 +1,75 @@
+{
+  "name": "Rallyeclub Klostertal",
+  "branche": "Motorsports / Rallye Club",
+  "sprache": "de",
+  "farben": {
+    "primary": "#1d2129",
+    "secondary": "#ffffff",
+    "accent": "#333333"
+  },
+  "logo": "http://www.rallyeclub-klostertal.at/images/schriftzug_transparent_kl.png",
+  "bilder": {
+    "autoslalom": "http://www.rallyeclub-klostertal.at/images/Autoslalom.jpg",
+    "vorankuendigung": "http://www.rallyeclub-klostertal.at/images/Vorankündigung.jpg",
+    "kartfahren": "http://www.rallyeclub-klostertal.at/images/Bericht-Kartfahren-Bild.png",
+    "header1": "http://www.rallyeclub-klostertal.at/images/headers/1.png",
+    "header2": "http://www.rallyeclub-klostertal.at/images/headers/2.png",
+    "header3": "http://www.rallyeclub-klostertal.at/images/headers/3.png",
+    "header4": "http://www.rallyeclub-klostertal.at/images/headers/4.png",
+    "facebook_logo": "http://www.rallyeclub-klostertal.at/images/icons/Facebook_logo.png",
+    "youtube_icon": "http://www.rallyeclub-klostertal.at/images/icons/youtube1.png",
+    "facebook_icon": "http://www.rallyeclub-klostertal.at/templates/constructo/images/facebook.png",
+    "twitter_icon": "http://www.rallyeclub-klostertal.at/templates/constructo/images/twitter.png",
+    "mail_icon": "http://www.rallyeclub-klostertal.at/templates/constructo/images/mail.png"
+  },
+  "texte": {
+    "hero": "Rallyeclub Klostertal - Motorsportverein mit Autoslalom und Rallyeveranstaltungen",
+    "about": "Der Rallyeclub Klostertal ist ein aktiver Motorsportverein, der sich mit Rallyefahrten, Autoslalomveranstaltungen und anderen Motorsportaktivitäten beschäftigt.",
+    "articles": {
+      "Jahreshauptversammlung 2019": "Am 22. März fand wieder unsere Jahreshauptversammlung statt. Zusätzlich gab es zuvor einen Wettbewerb im Luftdruckschießen mit Ergebnissen in Damen- und Herrenwertung.",
+      "Autoslalom St. Gallenkirch": "Am 7 Mai 2017 findet wieder unser Autoslalom in St Gallenkirch (Valliserabahn) statt! Motorsportfreunde sind willkommen.",
+      "Kartfahren": "Kartfahren ist eine weitere Veranstaltung des Rallyeclubs Klostertal."
+    },
+    "navigation": ["Home", "Termine", "Gallerie", "Videos", "Kontakt", "Mitglieder", "Aktive Fahrer", "Reglement"]
+  },
+  "videos": [
+    {
+      "title": "Autoslalom St. Gallenkirch 2015",
+      "url": "/index.php/videos/14-autoslalom-st-gallenkirch-2"
+    },
+    {
+      "title": "Fiat 850/Fiat 126 Prototype Autoslalom St. Gallenkirch 2015",
+      "url": "/index.php/videos/8-fiat-850-fiat-126-prototype-austoslalom-st-gallenkirch-2015"
+    },
+    {
+      "title": "Jahresrückblick 2015/2016",
+      "url": "/index.php/videos/6-autoslalom-st-gallenkirch"
+    },
+    {
+      "title": "Tribute Movie Latschau 2014",
+      "url": "/index.php/videos/13-tribute-movie-latschau-2014"
+    }
+  ],
+  "galerie": [
+    {
+      "title": "Gala Abend 2016",
+      "url": "/index.php/11-aktuelle-bilder/21-autoslalom-st-gallenkirch-2017"
+    },
+    {
+      "title": "Jahreshauptversammlung 2016",
+      "url": "/index.php/11-aktuelle-bilder/22-jahreshauptversammlung-2016"
+    }
+  ],
+  "social": {
+    "facebook": "https://www.facebook.com/pages/Rallyeclub-Klostertal/132632750148150",
+    "youtube": "https://www.youtube.com/channel/UCHPppqKhDYMghHbsmEOQw3Q"
+  },
+  "kontakt": {
+    "email": "info@rallyeclub-klostertal.at",
+    "webmaster": "maximilian@bad-bastards.com",
+    "impressum_link": "http://www.rallyeclub-klostertal.at/index.php/2-uncategorised/3-impressum",
+    "kontakt_form_link": "http://www.rallyeclub-klostertal.at/index.php/component/chronoforms5/?view=form&Itemid=153"
+  },
+  "original_url": "http://www.rallyeclub-klostertal.at",
+  "template": "Joomla Constructo Template"
+}

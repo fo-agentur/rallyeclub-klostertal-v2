@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rallyeclub Klostertal - Motorsport mit Adrenalin</title>
+    <meta name="description" content="Der Rallyeclub Klostertal ist ein aktiver Motorsportverein mit Autoslalom und Rallyeveranstaltungen in Österreich.">
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+    <style>
+        :root {
+            --bg: #1d2129;
+            --text: #ffffff;
+            --muted: #a0a0a8;
+            --accent: #ff3333;
+            --accent-secondary: #ffaa00;
+            --metallic: #888888;
+            --border: #333640;
+            --surface: #252933;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Outfit', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* ===== HERO CURTAIN REVEAL ===== */
+        .hero-section {
+            position: relative;
+            height: 300vh;
+        }
+
+        .hero-sticky {
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-curtain-left,
+        .hero-curtain-right {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 50%;
+            background: var(--bg);
+            z-index: 3;
+            display: flex;
+            align-items: center;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 900;
+        }
+
+        .hero-curtain-left {
+            left: 0;
+            justify-content: flex-end;
+            padding-right: 2rem;
+            border-right: 2px solid var(--accent);
+        }
+
+        .hero-curtain-right {
+            right: 0;
+            justify-content: flex-start;
+            padding-left: 2rem;
+            border-left: 2px solid var(--accent);
+        }
+
+        .hero-curtain-left h2,
+        .hero-curtain-right h2 {
+            font-size: clamp(3rem, 8vw, 8rem);
+            font-weight: 900;
+            letter-spacing: -0.04em;
+            line-height: 0.9;
+            color: var(--accent);
+            text-transform: uppercase;
+        }
+
+        .hero-content {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            background: linear-gradient(
+                135deg,
+                rgba(29, 33, 41, 0.9),
+                rgba(29, 33, 41, 0.7)
+            ), url('assets/rally_car_action.png') center/cover;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .hero-logo {
+            width: clamp(200px, 30vw, 400px);
+            height: auto;
+            margin-bottom: 2rem;
+            opacity: 0;
+        }
+
+        .hero-title {
+            font-size: clamp(2rem, 5vw, 4rem);
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            margin-bottom: 1rem;
+            opacity: 0;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1rem, 2vw, 1.5rem);
+            color: var(--muted);
+            max-width: 60ch;
+            line-height: 1.5;
+            margin-bottom: 2rem;
+            opacity: 0;
+        }
+
+        .hero-cta {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: linear-gradient(45deg, var(--accent), var(--accent-secondary));
+            color: var(--text);
+            border: none;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            opacity: 0;
+        }
+
+        .hero-cta:hover {
+            transform: translateY(-2px) scale(1.05);
+            box-shadow: 0 10px 30px rgba(255, 51, 51, 0.3);
+        }
+
+        /* ===== TYPEWRITER EFFECT ===== */
+        .typewriter {
+            overflow: hidden;
+            white-space: nowrap;
+            animation: typing 3.5s steps(40, end), blink-caret 0.75s step-end infinite;
+        }
+
+        @keyframes typing {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+
+        @keyframes blink-caret {
+            from, to { border-color: transparent; }
+            50% { border-color: var(--accent); }
+        }
+
+        /* ===== SECTIONS ===== */
+        .section {
+            padding: 5rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 4vw, 3.5rem);
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: -0.02em;
+        }
+
+        .section-subtitle {
+            font-size: 1.2rem;
+            text-align: center;
+            color: var(--muted);
+            max-width: 70ch;
+            margin: 0 auto 4rem;
+            line-height: 1.6;
+        }
+
+        /* ===== ABOUT SECTION ===== */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .about-image {
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .about-image:hover img {
+            transform: scale(1.05);
+        }
+
+        /* ===== STICKY EVENTS CARDS ===== */
+        .events-section {
+            padding: 8rem 2rem;
+            background: linear-gradient(135deg, var(--surface), var(--bg));
+        }
+
+        .events-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .event-card {
+            position: sticky;
+            top: 100px;
+            background: var(--surface);
+            border: 2px solid var(--accent);
+            border-radius: 20px;
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .event-card:nth-child(2) { top: 120px; }
+        .event-card:nth-child(3) { top: 140px; }
+        .event-card:nth-child(4) { top: 160px; }
+
+        .event-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(255, 51, 51, 0.2);
+        }
+
+        .event-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+        }
+
+        .event-date {
+            font-size: 1rem;
+            color: var(--accent-secondary);
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .event-description {
+            font-size: 1rem;
+            line-height: 1.6;
+            color: var(--muted);
+        }
+
+        /* ===== HORIZONTAL GALLERY ===== */
+        .gallery-section {
+            overflow: hidden;
+            padding: 0;
+        }
+
+        .gallery-sticky {
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            background: var(--bg);
+        }
+
+        .gallery-track {
+            display: flex;
+            gap: 2rem;
+            padding: 0 3rem;
+            will-change: transform;
+        }
+
+        .gallery-item {
+            flex-shrink: 0;
+            width: clamp(300px, 40vw, 500px);
+            height: 70vh;
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-8px) scale(1.02);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                to top,
+                rgba(29, 33, 41, 0.9) 0%,
+                rgba(29, 33, 41, 0.3) 40%,
+                transparent 70%
+            );
+            display: flex;
+            align-items: flex-end;
+            padding: 2rem;
+        }
+
+        .gallery-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        /* ===== VIDEOS SECTION ===== */
+        .videos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .video-card {
+            background: var(--surface);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .video-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .video-thumbnail {
+            width: 100%;
+            height: 200px;
+            background: var(--metallic);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: var(--accent);
+        }
+
+        .video-info {
+            padding: 1.5rem;
+        }
+
+        .video-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text);
+        }
+
+        .video-link {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .video-link:hover {
+            color: var(--accent-secondary);
+        }
+
+        /* ===== CONTACT SECTION ===== */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+
+        .contact-info h3 {
+            font-size: 1.5rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+
+        .contact-info p {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            color: var(--muted);
+        }
+
+        .contact-info a {
+            color: var(--accent-secondary);
+            text-decoration: none;
+        }
+
+        .contact-info a:hover {
+            color: var(--accent);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .social-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            background: var(--accent);
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .social-link:hover {
+            background: var(--accent-secondary);
+            transform: translateY(-3px) scale(1.1);
+        }
+
+        .social-link img {
+            width: 24px;
+            height: 24px;
+            filter: brightness(0) invert(1);
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: var(--surface);
+            padding: 3rem 2rem 1rem;
+            text-align: center;
+            border-top: 2px solid var(--accent);
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h4 {
+            color: var(--accent);
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+
+        .footer-section p,
+        .footer-section a {
+            color: var(--muted);
+            text-decoration: none;
+            line-height: 1.6;
+        }
+
+        .footer-section a:hover {
+            color: var(--accent-secondary);
+        }
+
+        .footer-bottom {
+            padding-top: 2rem;
+            border-top: 1px solid var(--border);
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .about-grid,
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .hero-curtain-left h2,
+            .hero-curtain-right h2 {
+                font-size: clamp(2rem, 12vw, 4rem);
+            }
+
+            .section {
+                padding: 3rem 1rem;
+            }
+
+            .events-section {
+                padding: 4rem 1rem;
+            }
+
+            .gallery-track {
+                padding: 0 1rem;
+            }
+
+            .gallery-item {
+                width: 280px;
+                height: 60vh;
+            }
+        }
+
+        /* ===== SCROLL ANIMATIONS ===== */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .parallax-bg {
+            will-change: transform;
+        }
+
+        /* ===== KINETIC MARQUEE ===== */
+        .marquee {
+            background: var(--accent);
+            padding: 1rem 0;
+            white-space: nowrap;
+            overflow: hidden;
+        }
+
+        .marquee-content {
+            display: inline-block;
+            animation: scroll-left 20s linear infinite;
+            font-size: 1.5rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        @keyframes scroll-left {
+            from { transform: translateX(100%); }
+            to { transform: translateX(-100%); }
+        }
+    </style>
+</head>
+<body>
+    <!-- HERO CURTAIN REVEAL -->
+    <section class="hero-section">
+        <div class="hero-sticky">
+            <div class="hero-content">
+                <img src="assets/logo.png" alt="Rallyeclub Klostertal Logo" class="hero-logo" id="heroLogo">
+                <h1 class="hero-title typewriter" id="heroTitle">Rallyeclub Klostertal</h1>
+                <p class="hero-subtitle" id="heroSubtitle">Motorsportverein mit Autoslalom und Rallyeveranstaltungen</p>
+                <a href="#events" class="hero-cta" id="heroCTA">Mehr erfahren</a>
+            </div>
+            <div class="hero-curtain-left" id="curtainLeft">
+                <h2>RAL</h2>
+            </div>
+            <div class="hero-curtain-right" id="curtainRight">
+                <h2>LYE</h2>
+            </div>
+        </div>
+    </section>
+
+    <!-- KINETIC MARQUEE -->
+    <div class="marquee">
+        <div class="marquee-content">
+            ★ AUTOSLALOM ST. GALLENKIRCH ★ KARTFAHREN ★ RALLYE EVENTS ★ MOTORSPORT KLOSTERTAL ★
+        </div>
+    </div>
+
+    <!-- ABOUT SECTION -->
+    <section class="section" id="about">
+        <h2 class="section-title fade-up">Über uns</h2>
+        <p class="section-subtitle fade-up">
+            Der Rallyeclub Klostertal ist ein aktiver Motorsportverein, der sich mit Rallyefahrten,
+            Autoslalomveranstaltungen und anderen Motorsportaktivitäten beschäftigt.
+        </p>
+        <div class="about-grid">
+            <div class="about-text fade-up">
+                <p>
+                    Seit Jahren organisieren wir spannende Motorsportevents in der Region Klostertal.
+                    Von präzisen Autoslalom-Wettkämpfen bis hin zu aufregenden Kartfahren - bei uns
+                    steht der Motorsport im Mittelpunkt.
+                </p>
+                <p>
+                    Unser Verein bietet sowohl erfahrenen Fahrern als auch Neueinsteigern die
+                    Möglichkeit, ihre Leidenschaft für den Motorsport zu leben und weiterzuentwickeln.
+                </p>
+            </div>
+            <div class="about-image fade-up">
+                <img src="assets/kartfahren.png" alt="Kartfahren Event" class="parallax-bg">
+            </div>
+        </div>
+    </section>
+
+    <!-- STICKY EVENTS CARDS -->
+    <section class="events-section" id="events">
+        <div class="events-container">
+            <h2 class="section-title">Events & Termine</h2>
+
+            <div class="event-card">
+                <h3 class="event-title">Autoslalom St. Gallenkirch</h3>
+                <div class="event-date">Mai 2024</div>
+                <p class="event-description">
+                    Unser jährlicher Autoslalom findet bei der Valliserabahn in St. Gallenkirch statt.
+                    Präzision und Geschwindigkeit stehen im Fokus dieses aufregenden Events.
+                </p>
+            </div>
+
+            <div class="event-card">
+                <h3 class="event-title">Jahreshauptversammlung</h3>
+                <div class="event-date">März 2024</div>
+                <p class="event-description">
+                    Unsere jährliche Hauptversammlung mit Rückblick auf das vergangene Jahr,
+                    Planungen für kommende Events und geselligem Beisammensein.
+                </p>
+            </div>
+
+            <div class="event-card">
+                <h3 class="event-title">Kartfahren</h3>
+                <div class="event-date">Verschiedene Termine</div>
+                <p class="event-description">
+                    Regelmäßige Kartfahren-Events für alle Mitglieder. Perfekt für Einsteiger
+                    und als Training für erfahrene Fahrer.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- HORIZONTAL GALLERY -->
+    <section class="gallery-section" id="gallery">
+        <div class="gallery-sticky">
+            <h2 class="section-title" style="position: absolute; top: 2rem; left: 50%; transform: translateX(-50%); z-index: 10;">Galerie</h2>
+            <div class="gallery-track" id="galleryTrack">
+                <div class="gallery-item">
+                    <img src="assets/header1.png" alt="Rallye Action 1">
+                    <div class="gallery-overlay">
+                        <h3 class="gallery-title">Rallye Action</h3>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="assets/header2.png" alt="Autoslalom Event">
+                    <div class="gallery-overlay">
+                        <h3 class="gallery-title">Autoslalom</h3>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="assets/header3.png" alt="Motorsport Event">
+                    <div class="gallery-overlay">
+                        <h3 class="gallery-title">Motorsport</h3>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="assets/header4.png" alt="Racing Action">
+                    <div class="gallery-overlay">
+                        <h3 class="gallery-title">Racing Action</h3>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="assets/autoslalom_original.jpg" alt="Autoslalom Original">
+                    <div class="gallery-overlay">
+                        <h3 class="gallery-title">Autoslalom</h3>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="assets/vorankuendigung.jpg" alt="Event Ankündigung">
+                    <div class="gallery-overlay">
+                        <h3 class="gallery-title">Events</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- VIDEOS SECTION -->
+    <section class="section" id="videos">
+        <h2 class="section-title fade-up">Videos</h2>
+        <p class="section-subtitle fade-up">
+            Erleben Sie unsere Events und die Faszination des Motorsports in bewegten Bildern.
+        </p>
+        <div class="videos-grid">
+            <div class="video-card fade-up">
+                <div class="video-thumbnail">▶</div>
+                <div class="video-info">
+                    <h3 class="video-title">Autoslalom St. Gallenkirch 2015</h3>
+                    <a href="#" class="video-link">Video ansehen</a>
+                </div>
+            </div>
+            <div class="video-card fade-up">
+                <div class="video-thumbnail">▶</div>
+                <div class="video-info">
+                    <h3 class="video-title">Fiat 850/Fiat 126 Prototype</h3>
+                    <a href="#" class="video-link">Video ansehen</a>
+                </div>
+            </div>
+            <div class="video-card fade-up">
+                <div class="video-thumbnail">▶</div>
+                <div class="video-info">
+                    <h3 class="video-title">Jahresrückblick 2015/2016</h3>
+                    <a href="#" class="video-link">Video ansehen</a>
+                </div>
+            </div>
+            <div class="video-card fade-up">
+                <div class="video-thumbnail">▶</div>
+                <div class="video-info">
+                    <h3 class="video-title">Tribute Movie Latschau 2014</h3>
+                    <a href="#" class="video-link">Video ansehen</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section class="section" id="contact">
+        <h2 class="section-title fade-up">Kontakt</h2>
+        <div class="contact-grid">
+            <div class="contact-info fade-up">
+                <h3>Kontakt</h3>
+                <p>Email: <a href="mailto:info@rallyeclub-klostertal.at">info@rallyeclub-klostertal.at</a></p>
+                <p>Webmaster: <a href="mailto:maximilian@bad-bastards.com">maximilian@bad-bastards.com</a></p>
+
+                <div class="social-links">
+                    <a href="https://www.facebook.com/pages/Rallyeclub-Klostertal/132632750148150"
+                       class="social-link" target="_blank" rel="noopener">
+                        <img src="assets/facebook_icon.png" alt="Facebook">
+                    </a>
+                    <a href="https://www.youtube.com/channel/UCHPppqKhDYMghHbsmEOQw3Q"
+                       class="social-link" target="_blank" rel="noopener">
+                        <img src="assets/youtube_icon.png" alt="YouTube">
+                    </a>
+                </div>
+            </div>
+
+            <div class="contact-info fade-up">
+                <h3>Mitgliedschaft</h3>
+                <p>Interessiert an einer Mitgliedschaft? Kontaktieren Sie uns für weitere Informationen über unsere Aktivitäten und Veranstaltungen.</p>
+                <p>Sowohl erfahrene Motorsportler als auch Einsteiger sind bei uns herzlich willkommen!</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Rallyeclub Klostertal</h4>
+                <p>Ihr Motorsportverein in Österreich</p>
+                <p>Autoslalom • Rallye • Kartfahren</p>
+            </div>
+            <div class="footer-section">
+                <h4>Navigation</h4>
+                <p><a href="#about">Über uns</a></p>
+                <p><a href="#events">Termine</a></p>
+                <p><a href="#gallery">Galerie</a></p>
+                <p><a href="#videos">Videos</a></p>
+            </div>
+            <div class="footer-section">
+                <h4>Rechtliches</h4>
+                <p><a href="http://www.rallyeclub-klostertal.at/index.php/2-uncategorised/3-impressum" target="_blank">Impressum</a></p>
+                <p><a href="#contact">Kontakt</a></p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Rallyeclub Klostertal. Alle Rechte vorbehalten.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Register GSAP plugins
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Curtain Reveal Animation
+        function initCurtainReveal() {
+            const curtainSection = document.querySelector('.hero-section');
+
+            // Curtain animation
+            gsap.to('#curtainLeft', {
+                xPercent: -100,
+                ease: 'power2.inOut',
+                scrollTrigger: {
+                    trigger: curtainSection,
+                    start: 'top top',
+                    end: '60% top',
+                    scrub: 0.5
+                }
+            });
+
+            gsap.to('#curtainRight', {
+                xPercent: 100,
+                ease: 'power2.inOut',
+                scrollTrigger: {
+                    trigger: curtainSection,
+                    start: 'top top',
+                    end: '60% top',
+                    scrub: 0.5
+                }
+            });
+
+            // Hero content reveal
+            gsap.to('#heroLogo, #heroTitle, #heroSubtitle, #heroCTA', {
+                opacity: 1,
+                y: 0,
+                duration: 1,
+                stagger: 0.2,
+                scrollTrigger: {
+                    trigger: curtainSection,
+                    start: '20% top',
+                    end: '80% top',
+                    scrub: 1
+                }
+            });
+        }
+
+        // Horizontal Gallery Scroll
+        function initHorizontalGallery() {
+            const gallerySection = document.querySelector('.gallery-section');
+            const galleryTrack = document.querySelector('#galleryTrack');
+
+            if (galleryTrack) {
+                const galleryItems = gsap.utils.toArray('.gallery-item');
+                const galleryWidth = galleryTrack.scrollWidth;
+
+                gsap.to(galleryTrack, {
+                    x: -galleryWidth + window.innerWidth,
+                    ease: 'none',
+                    scrollTrigger: {
+                        trigger: gallerySection,
+                        start: 'top top',
+                        end: '300% top',
+                        scrub: 1,
+                        pin: true
+                    }
+                });
+            }
+        }
+
+        // Fade Up Animations
+        function initFadeUpAnimations() {
+            gsap.utils.toArray('.fade-up').forEach(element => {
+                gsap.fromTo(element,
+                    { opacity: 0, y: 30 },
+                    {
+                        opacity: 1,
+                        y: 0,
+                        duration: 0.8,
+                        scrollTrigger: {
+                            trigger: element,
+                            start: 'top 80%',
+                            end: 'bottom 20%',
+                            toggleActions: 'play none none reverse'
+                        }
+                    }
+                );
+            });
+        }
+
+        // Parallax Background
+        function initParallaxEffects() {
+            gsap.utils.toArray('.parallax-bg').forEach(element => {
+                gsap.fromTo(element,
+                    { y: 0 },
+                    {
+                        y: -50,
+                        ease: 'none',
+                        scrollTrigger: {
+                            trigger: element,
+                            start: 'top bottom',
+                            end: 'bottom top',
+                            scrub: true
+                        }
+                    }
+                );
+            });
+        }
+
+        // Event Cards Sticky Animation
+        function initEventCardsAnimation() {
+            gsap.utils.toArray('.event-card').forEach((card, index) => {
+                gsap.fromTo(card,
+                    { opacity: 0, scale: 0.8, rotationY: -15 },
+                    {
+                        opacity: 1,
+                        scale: 1,
+                        rotationY: 0,
+                        duration: 0.8,
+                        ease: 'power2.out',
+                        scrollTrigger: {
+                            trigger: card,
+                            start: 'top 85%',
+                            toggleActions: 'play none none reverse'
+                        }
+                    }
+                );
+            });
+        }
+
+        // Color Shift Effect
+        function initColorShift() {
+            const sections = gsap.utils.toArray('section');
+            sections.forEach((section, index) => {
+                const isEven = index % 2 === 0;
+                gsap.to(section, {
+                    backgroundColor: isEven ? 'var(--bg)' : 'var(--surface)',
+                    scrollTrigger: {
+                        trigger: section,
+                        start: 'top 50%',
+                        end: 'bottom 50%',
+                        toggleActions: 'play reverse play reverse'
+                    }
+                });
+            });
+        }
+
+        // Enhanced Cursor Effects
+        function initCursorEffects() {
+            const cursor = document.createElement('div');
+            cursor.className = 'cursor';
+            cursor.innerHTML = '<div class="cursor-dot"></div>';
+            document.body.appendChild(cursor);
+
+            const cursorStyle = document.createElement('style');
+            cursorStyle.textContent = `
+                .cursor {
+                    position: fixed;
+                    top: 0;
+                    left: 0;
+                    width: 20px;
+                    height: 20px;
+                    pointer-events: none;
+                    z-index: 9999;
+                    mix-blend-mode: difference;
+                }
+                .cursor-dot {
+                    width: 100%;
+                    height: 100%;
+                    background: var(--accent);
+                    border-radius: 50%;
+                    transform: scale(0);
+                    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+                }
+                .cursor.active .cursor-dot {
+                    transform: scale(1);
+                }
+            `;
+            document.head.appendChild(cursorStyle);
+
+            document.addEventListener('mousemove', e => {
+                gsap.set(cursor, { x: e.clientX - 10, y: e.clientY - 10 });
+            });
+
+            document.addEventListener('mousedown', () => cursor.classList.add('active'));
+            document.addEventListener('mouseup', () => cursor.classList.remove('active'));
+        }
+
+        // Initialize all animations when DOM is loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            initCurtainReveal();
+            initHorizontalGallery();
+            initFadeUpAnimations();
+            initParallaxEffects();
+            initEventCardsAnimation();
+            initColorShift();
+            initCursorEffects();
+
+            // Refresh ScrollTrigger after everything is loaded
+            ScrollTrigger.refresh();
+        });
+
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    gsap.to(window, {
+                        duration: 1.5,
+                        scrollTo: { y: target, offsetY: 50 },
+                        ease: 'power2.inOut'
+                    });
+                }
+            });
+        });
+
+        // Magnetic button effects
+        document.querySelectorAll('.hero-cta, .event-card, .gallery-item').forEach(element => {
+            element.addEventListener('mouseenter', () => {
+                gsap.to(element, {
+                    scale: 1.05,
+                    duration: 0.3,
+                    ease: 'power2.out'
+                });
+            });
+
+            element.addEventListener('mouseleave', () => {
+                gsap.to(element, {
+                    scale: 1,
+                    duration: 0.3,
+                    ease: 'power2.out'
+                });
+            });
+        });
+
+        // Performance optimization
+        ScrollTrigger.config({
+            limitCallbacks: true,
+            syncInterval: 150
+        });
+
+        // Responsive adjustments
+        window.addEventListener('resize', () => {
+            ScrollTrigger.refresh();
+        });
+    </script>
+</body>
+</html>

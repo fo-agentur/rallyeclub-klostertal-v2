@@ -1,0 +1,91 @@
+{
+  "hero_strategie": "generate",
+  "rationale": "Motorsportverein braucht cinematic Action. Original-Bilder nutzen für Content, aber Hero muss AI-generiert sein für maximale Impact und motion-ready Video-Conversion.",
+  "generate_prompts": [
+    "High-speed rallye car in action, motion blur, mountain landscape, cinematic, dynamic lighting, dust trail, Klostertal Austria, professional rally photography, 4K, racing intensity",
+    "Autoslalom course with red sports car taking sharp corner, precision driving, cone markers, dynamic movement, professional sports photography, daylight, mountain terrain",
+    "Close-up rally car headlights and hood during night drive, rain droplets, cinematic lighting, motion blur background, adrenaline energy, professional motorsport imagery"
+  ],
+  "video_scenes": [
+    {
+      "name": "hero-rally-launch",
+      "bild": "rally_car_action",
+      "motion": "schneller Zoom-In vom Auto + parallax bergige Landschaft im Hintergrund, Geschwindigkeit steigt progressiv",
+      "dauer": 5,
+      "effekt": "motion blur, dust trail particles"
+    },
+    {
+      "name": "autoslalom-precision",
+      "bild": "autoslalom_kurve",
+      "motion": "Auto schweigt durch Kurs, Kamera folgt von oben-außen, schnelle Schnitte zwischen Kurven",
+      "dauer": 4,
+      "effekt": "dynamic tracking shot, cone markers flash"
+    },
+    {
+      "name": "night-rally-intensity",
+      "bild": "rally_headlights_night",
+      "motion": "Headlights schneiden durch Dunkelheit, sanftes Zoom-out zeigt volle Szenerie",
+      "dauer": 3,
+      "effekt": "light streaks, rain effect"
+    }
+  ],
+  "module_empfehlung": [
+    "curtain-reveal",
+    "typewriter",
+    "sticky-cards",
+    "kinetic-marquee",
+    "text-mask-reveal",
+    "scroll-color-shift",
+    "horizontal-scroll",
+    "accent-cards",
+    "zoom-parallax",
+    "particle-button"
+  ],
+  "module_anwendungen": {
+    "curtain-reveal": "Hero-Bild spaltet auf wie Rallyeclub-Tore → Vereinsnamen offenbaren",
+    "typewriter": "Rallyeclub Klostertal — Namen langsam schreiben, racing-feel",
+    "sticky-cards": "Veranstaltungs-Termine (Autoslalom, Kartfahren) als gepinnte Cards, scrollen vorbei",
+    "kinetic-marquee": "Event-Ankündigungen, scrollende Text-Bänder mit Racing-Font",
+    "text-mask-reveal": "About-Text füllt sich mit Farbe beim Scrollen, Energie-Aufbau",
+    "scroll-color-shift": "Von Dark (Hero) → Accent-Rot (Events) → Wieder Dark (Gallery)",
+    "horizontal-scroll": "Galerie der Veranstaltungsbilder, horizontales Scrollen bei vertikalem Scroll",
+    "zoom-parallax": "Hintergrund-Landschaft bewegt sich langsamer als Vordergrund-Content",
+    "particle-button": "CTA \"Anmelden\" / \"Mehr Infos\" explodiert in Partikel auf Click"
+  },
+  "farbkonzept": {
+    "primary": "#1d2129",
+    "secondary": "#ffffff",
+    "accent": "#ff3333",
+    "accent_secondary": "#ffaa00",
+    "metallic": "#888888",
+    "beschreibung": "Dark Racing Theme — ultra-dunkles Grau als Basis (existing #1d2129), Weiß für maximalen Kontrast, Racing-Rot (#ff3333) als Primary Accent für Energy/Events, Orange (#ffaa00) als Secondary für Highlight-Durchbruch. Metallisch-Grau für Border und accents.",
+    "anwendungen": {
+      "hero": "Primary Dunkel mit Accent-Rot Highlights in Autos",
+      "cta_button": "Accent-Rot mit White Text, Hover: Orange glow",
+      "event_cards": "Primary Background, Accent-Rot Border, White Text",
+      "text_highlights": "Accent-Rot für wichtige Daten/Begriffe",
+      "gradients": "Dark → Rot diagonal (energy), Metallisch Underlines"
+    }
+  },
+  "animation_strategie": {
+    "scroll": "Aggressive scroll-trigger animations — jede Section hat mind. 2-3 parallax/reveal Effekte",
+    "video_integration": "Hero Video spielt automatisch ab (Kling V3 Output), looped, stummgeschaltet",
+    "interaction": "Cursor-Reactive auf Button/Cards, magnetic Hover-Effects",
+    "pacing": "Schnelle, energetische Animationen — Racing Tempo, nicht langsam"
+  },
+  "asset_strategy": {
+    "original_images": [
+      "Autoslalom Header-Bilder (header1-4) bleiben ORIGINAL",
+      "Kartfahren Bild bleibt ORIGINAL",
+      "Logo bleibt ORIGINAL"
+    ],
+    "generated_assets": [
+      "Hero Rally-Auto Bild (prompt 1)",
+      "Autoslalom Event-Feature Bild (prompt 2)",
+      "Night Rally Bonus-Bild (prompt 3)"
+    ],
+    "videos": [
+      "3x Kling V3 Video aus generate_prompts"
+    ]
+  }
+}

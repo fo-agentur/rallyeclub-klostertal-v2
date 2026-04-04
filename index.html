@@ -106,7 +106,7 @@
                 135deg,
                 rgba(29, 33, 41, 0.9),
                 rgba(29, 33, 41, 0.7)
-            ), url('assets/rally_car_action.png') center/cover;
+            ), url('assets/header1.png') center/cover;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -460,6 +460,21 @@
             filter: brightness(0) invert(1);
         }
 
+        /* ===== LOCATION SECTION ===== */
+        .map-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .map-container iframe {
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .map-container iframe:hover {
+            transform: translateY(-5px) scale(1.01);
+        }
+
         /* ===== FOOTER ===== */
         .footer {
             background: var(--surface);
@@ -760,6 +775,25 @@
                 <p>Interessiert an einer Mitgliedschaft? Kontaktieren Sie uns für weitere Informationen über unsere Aktivitäten und Veranstaltungen.</p>
                 <p>Sowohl erfahrene Motorsportler als auch Einsteiger sind bei uns herzlich willkommen!</p>
             </div>
+        </div>
+    </section>
+
+    <!-- LOCATION SECTION -->
+    <section class="section" id="location">
+        <h2 class="section-title fade-up">Standort</h2>
+        <p class="section-subtitle fade-up">
+            Der Rallyeclub Klostertal ist im schönen Klostertal in Vorarlberg, Österreich zu finden.
+        </p>
+        <div class="map-container fade-up">
+            <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d87239.84688493582!2d10.015654!3d47.1225!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x479cd7e6f7b3c3a5%3A0x8b8b8b8b8b8b8b8b!2sKlostertal%2C%20Austria!5e0!3m2!1sen!2sat!4v1699999999999!5m2!1sen!2sat"
+                width="100%"
+                height="400"
+                style="border:0; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.3);"
+                allowfullscreen=""
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
         </div>
     </section>
 

@@ -42,6 +42,7 @@
             -webkit-font-smoothing: antialiased;
             overflow-x: hidden;
             line-height: 1.6;
+            padding-top: 70px;
         }
 
         /* ===== STICKY NAVIGATION ===== */
@@ -273,6 +274,25 @@
         .hero-cta:hover {
             transform: translateY(-2px) scale(1.05);
             box-shadow: 0 10px 30px rgba(255, 51, 51, 0.3);
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .hero-cta-primary {
+            background: linear-gradient(45deg, var(--accent-secondary), var(--accent)) !important;
+            font-weight: 700;
+        }
+
+        @media (max-width: 768px) {
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
         }
 
         /* ===== TYPEWRITER EFFECT ===== */
@@ -696,6 +716,27 @@
     </style>
 </head>
 <body>
+    <!-- STICKY NAVIGATION -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo">Rallyeclub</a>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#" class="nav-link">Home</a></li>
+                <li><a href="#about" class="nav-link">Über uns</a></li>
+                <li><a href="#events" class="nav-link">Events</a></li>
+                <li><a href="#gallery" class="nav-link">Galerie</a></li>
+                <li><a href="#videos" class="nav-link">Videos</a></li>
+                <li><a href="#contact" class="nav-link">Kontakt</a></li>
+                <li><a href="#contact" class="nav-link cta">Mitglied werden</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
     <!-- HERO CURTAIN REVEAL -->
     <section class="hero-section">
         <div class="hero-sticky">
@@ -703,7 +744,10 @@
                 <img src="assets/logo.png" alt="Rallyeclub Klostertal Logo" class="hero-logo" id="heroLogo">
                 <h1 class="hero-title typewriter" id="heroTitle">Rallyeclub Klostertal</h1>
                 <p class="hero-subtitle" id="heroSubtitle">Motorsportverein mit Autoslalom und Rallyeveranstaltungen</p>
-                <a href="#events" class="hero-cta" id="heroCTA">Mehr erfahren</a>
+                <div class="hero-buttons">
+                    <a href="#events" class="hero-cta" id="heroCTA">Mehr erfahren</a>
+                    <a href="#contact" class="hero-cta hero-cta-primary" id="heroJoin">Mitglied werden</a>
+                </div>
             </div>
             <div class="hero-curtain-left" id="curtainLeft">
                 <h2>RAL</h2>
@@ -836,28 +880,28 @@
                 <div class="video-thumbnail">▶</div>
                 <div class="video-info">
                     <h3 class="video-title">Autoslalom St. Gallenkirch 2015</h3>
-                    <a href="#" class="video-link">Video ansehen</a>
+                    <a href="https://www.youtube.com/channel/UCHPppqKhDYMghHbsmEOQw3Q" class="video-link" target="_blank">Video ansehen</a>
                 </div>
             </div>
             <div class="video-card fade-up">
                 <div class="video-thumbnail">▶</div>
                 <div class="video-info">
                     <h3 class="video-title">Fiat 850/Fiat 126 Prototype</h3>
-                    <a href="#" class="video-link">Video ansehen</a>
+                    <a href="https://www.youtube.com/channel/UCHPppqKhDYMghHbsmEOQw3Q" class="video-link" target="_blank">Video ansehen</a>
                 </div>
             </div>
             <div class="video-card fade-up">
                 <div class="video-thumbnail">▶</div>
                 <div class="video-info">
                     <h3 class="video-title">Jahresrückblick 2015/2016</h3>
-                    <a href="#" class="video-link">Video ansehen</a>
+                    <a href="https://www.youtube.com/channel/UCHPppqKhDYMghHbsmEOQw3Q" class="video-link" target="_blank">Video ansehen</a>
                 </div>
             </div>
             <div class="video-card fade-up">
                 <div class="video-thumbnail">▶</div>
                 <div class="video-info">
                     <h3 class="video-title">Tribute Movie Latschau 2014</h3>
-                    <a href="#" class="video-link">Video ansehen</a>
+                    <a href="https://www.youtube.com/channel/UCHPppqKhDYMghHbsmEOQw3Q" class="video-link" target="_blank">Video ansehen</a>
                 </div>
             </div>
         </div>
@@ -900,7 +944,7 @@
         </p>
         <div class="map-container fade-up">
             <iframe
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d87239.84688493582!2d10.015654!3d47.1225!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x479cd7e6f7b3c3a5%3A0x8b8b8b8b8b8b8b8b!2sKlostertal%2C%20Austria!5e0!3m2!1sen!2sat!4v1699999999999!5m2!1sen!2sat"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d43619.0!2d9.95!3d47.12!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x479c9a1f96ef4aa3%3A0x400f5d3a0c84ff0!2sKlostertal!5e0!3m2!1sde!2sat"
                 width="100%"
                 height="400"
                 style="border:0; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.3);"
@@ -969,7 +1013,7 @@
             });
 
             // Hero content reveal
-            gsap.to('#heroLogo, #heroTitle, #heroSubtitle, #heroCTA', {
+            gsap.to('#heroLogo, #heroTitle, #heroSubtitle, #heroCTA, #heroJoin', {
                 opacity: 1,
                 y: 0,
                 duration: 1,
@@ -1176,6 +1220,23 @@
         ScrollTrigger.config({
             limitCallbacks: true,
             syncInterval: 150
+        });
+
+        // Mobile Navigation
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('navMenu');
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navMenu.classList.remove('active');
+            });
         });
 
         // Responsive adjustments
